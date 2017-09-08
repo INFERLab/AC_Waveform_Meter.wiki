@@ -1,5 +1,3 @@
-# Set Up and Specifications
-
 ## Pin Mapping 
 
 ### ADC - Micro controller
@@ -25,19 +23,21 @@ The following table shows the current pin connections between the ADC and the mi
 | PC06      | GPIO 35       | Reset |
 
 ## Reading from the ADC
-The following image describes the sampling and conversion of values by the AD7808, as well as the C code to achieve this.
+The following image describes the sampling and conversion timing diagram of the AD7808, as well as the C code to achieve this.
 
+![Conversion Timing Diagram](https://github.com/INFERLab/AC_Waveform_Meter/blob/master/images/conversion.png?raw=true)
 
-
-TODO: grafica de time waveform
-
-PLOT THIS IN RIGHT MATH
-bytes / channel = 2
-TOTAL_RAW_BYTES = channels used × #bytes / #channels = channels used * 2
-
-The following code handles a complete sampling and conversion sample, as explained in the previous image.
+In this picture t<sub>conv</sub> is the conversion time of the AD7606 for all 8 channels. Each channel is represented as Vx, where 'x' is its correspondent number from 1 to 8.
 
 ```c
+/**
+ * 16 bit ADC = 2 bytes per channel
+ * TOTAL_RAW_BYTES = channels used * bytes per  channel = 2 * channels used
+ */
+
+// Using 8 channels, 8 * 2 = 16 bytes
+TOTAL_RAW_BYTES = 16
+
 // Set PD05/CONVST to LOW
 PORTD &= 0b11011111;
 delayMicroseconds(10);
@@ -66,3 +66,4 @@ for (int i = 0; i < TOTAL_RAW_BYTES; i++) {
 }
 ```
 ## Raspberry Pi 3
+TODO: remapping of serial pins and UART frequency
