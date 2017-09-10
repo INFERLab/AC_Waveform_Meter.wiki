@@ -66,4 +66,6 @@ for (int i = 0; i < TOTAL_RAW_BYTES; i++) {
 }
 ```
 ## Raspberry Pi 3
+
+
 TODO: remapping of serial pins and UART frequency
