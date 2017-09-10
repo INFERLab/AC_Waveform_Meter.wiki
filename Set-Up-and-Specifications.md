@@ -69,16 +69,19 @@ The values are read from the ADC, their coding is two's complement and need to b
 ADC transfer function to obtain their float value. The function can be found at the AD7606 datasheet
 and it is also detailed below:
 
-scale factor = \Full Swing Range/ 2<sup>16</sup>
+scale factor = Full Swing Range/ 2<sup>16</sup>
 
-Where Full Swing Range is indicated by the value RANGE pin.
+If RANGE pin is connected to 5V:
+
+scale factor = FSR / 2<sup>16</sup> = 20 / 65,536 = 0.00030517578125 
+
 
 ## Raspberry Pi 3
 
 The following set up has been tested using Raspbian. Once the OS has been installed, the serial port and speed need to be adjusted; unlike the Raspberry Pi 2 (RPi2) the RPi3 has bluetooth capability that it is mapped to the traditional GPIO pins. We can check this by running 
 
 ```
-ls -l /dev/
+$ ls -l /dev/
 ```
 ![Default GPIO Mapping](https://github.com/INFERLab/AC_Waveform_Meter/blob/master/images/defaultMap.png?raw=true)
 
@@ -87,7 +90,7 @@ We can see the pin mapping above and notice that the serial port alias serial0 (
 The desired maximum Baud rate would be the maximum allowed by the Atmega328p, with a 16MHz external oscillator, that is 2Mbps. In order to achieve this, we need to set the RPi3 UART clock to 32000000. We proceed to modify the configuration file in the boot folder:
 
 ```
-sudo nano /boot/config.txt 
+$ sudo nano /boot/config.txt 
 ```
 At the end of this file, the following should be added.
 ```
