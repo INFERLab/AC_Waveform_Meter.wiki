@@ -90,7 +90,7 @@ $ ls -l /dev/
 
 We can see the pin mapping above and notice that the serial port alias serial0 (default serial port) is pointing to the "mini-UART" (a less complete hardware UART). We want to use the complete UART, which can be found in /dev/ttyAMA0 and it is being used by serial1, bluetooth in the RPi3. We can disable bluetooth completely or swap the ports; we proceed to do the latter. In terms of speed, the maximum bad rate of the RPi3 is determined by the following equation: 
 
-maxBaudRate = UART<sub>clock</sub> / 16
+> maxBaudRate = UART<sub>clock</sub> / 16
 
 The desired maximum Baud rate would be the maximum allowed by the Atmega328p, with a 16MHz external oscillator, that is 2Mbps. In order to achieve this, we need to set the RPi3 UART clock to 32000000. We proceed to modify the configuration file in the boot folder:
 
@@ -106,7 +106,7 @@ dtoverlay = pi3−miniuart−bt
 These lines will enable the UART hardware, set the right UART clock speed so that it can handle 2Mbps, and lastly used the UART for serial and mini-UART for bluetooth. After we save and reboot the system, we run again the following command:
 
 ``` 
-ls −l/dev/ 
+$ ls −l/dev/ 
 ```
 
 ![Modified GPIO Mapping](https://github.com/INFERLab/AC_Waveform_Meter/blob/master/images/newMap.png?raw=true)
