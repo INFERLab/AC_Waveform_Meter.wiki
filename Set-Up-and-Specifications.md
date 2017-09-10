@@ -67,5 +67,32 @@ for (int i = 0; i < TOTAL_RAW_BYTES; i++) {
 ```
 ## Raspberry Pi 3
 
+The following set up has been tested using Raspbian. Once the OS has been installed, the serial port and speed need to be adjusted; unlike the Raspberry Pi 2 (RPi2) the RPi3 has bluetooth capability that it is mapped to the traditional GPIO pins. We can check this by running 
 
-TODO: remapping of serial pins and UART frequency
+```
+ls -l /dev/
+```
+![Default GPIO Mapping](https://github.com/INFERLab/AC_Waveform_Meter/blob/master/images/defaultMap.png?raw=true)
+
+We can see the pin mapping above and notice that the serial port alias serial0 (default serial port) is pointing to the "mini-UART" (a less complete hardware UART). We want to use the complete UART, which can be found in /dev/ttyAMA0 and it is being used by serial1, bluetooth in the RPi3. We can disable bluetooth completely or swap the ports; we proceed to do the latter. In terms of speed, the maximum bad rate of the RPi3 is determined by the following equation: maxBaudRate = UART<sub>clock</sub>/16
+
+The desired maximum Baud rate would be the maximum allowed by the Atmega328p, with a 16MHz external oscillator, that is 2Mbps. In order to achieve this, we need to set the RPi3 UART clock to 32000000. We proceed to modify the configuration file in the boot folder:
+
+```
+sudo nano /boot/config.txt 
+```
+At the end of this file, the following should be added.
+```
+enable_uart = 1
+init_uart_clock = 32000000
+dtoverlay = pi3−miniuart−bt
+```
+These lines will enable the UART hardware, set the right UART clock speed so that it can handle 2Mbps, and lastly used the UART for serial and mini-UART for bluetooth. After we save and reboot the system, we run again the following command:
+
+``` 
+ls −l/dev/ 
+```
+
+![Modified GPIO Mapping](https://github.com/INFERLab/AC_Waveform_Meter/blob/master/images/newMap.png?raw=true)
+
+We can see that the alias serial0 now points to the UART /dev/ttyAMA0.
