@@ -73,31 +73,33 @@ The values are read from the ADC, their coding is two's complement, and need to 
 ADC transfer function to obtain their float values. The function can be found at the AD7606 datasheet
 and it is also described below:
 
-scale factor = Full Swing Range/ 2<sup>16</sup>
+_scale factor = Full Swing Range/ 2<sup>16</sup>_
 
 If RANGE pin is connected to logic high:
 
-scale factor = FSR / 2<sup>16</sup> = 20 / 65,536 = 0.00030517578125 
+_scale factor = FSR / 2<sup>16</sup> = 20 / 65,536 = 0.00030517578125_
 
 ## Raspberry Pi 3
 
 The following set up has been tested using Raspbian OS. Once the OS has been installed, the serial port and speed need to be adjusted; unlike the Raspberry Pi 2 (RPi2) the RPi3 has bluetooth capability that is mapped to the traditional GPIO pins. We can check this by running:
 
-```
+```sh
 $ ls -l /dev/
 ```
 ![Default GPIO Mapping](https://github.com/INFERLab/AC_Waveform_Meter/blob/master/images/defaultMap.png?raw=true)
 
 We can see the pin mapping above and notice that the serial port alias serial0 (default serial port) is pointing to the "mini-UART" (a less complete hardware UART). We want to use the complete UART, which can be found in /dev/ttyAMA0 and it is being used by serial1, bluetooth in the RPi3. We can disable bluetooth completely or swap the ports; we proceed to do the latter. In terms of speed, the maximum bad rate of the RPi3 is determined by the following equation: 
 
-> maxBaudRate = UART<sub>clock</sub> / 16
+_maxBaudRate = UART<sub>clock</sub> / 16_
 
 The desired maximum Baud rate would be the maximum allowed by the Atmega328p, with a 16MHz external oscillator, that is 2Mbps. In order to achieve this, we need to set the RPi3 UART clock to 32000000. We proceed to modify the configuration file in the boot folder:
 
-```
+```sh
 $ sudo nano /boot/config.txt 
 ```
+
 At the end of this file, the following should be added.
+
 ```
 enable_uart = 1
 init_uart_clock = 32000000
@@ -105,7 +107,7 @@ dtoverlay = pi3−miniuart−bt
 ```
 These lines will enable the UART hardware, set the right UART clock speed so that it can handle 2Mbps, and lastly used the UART for serial and mini-UART for bluetooth. After we save and reboot the system, we run again the following command:
 
-``` 
+```sh
 $ ls −l/dev/ 
 ```
 
