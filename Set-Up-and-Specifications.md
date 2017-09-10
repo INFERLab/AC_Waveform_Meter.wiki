@@ -38,6 +38,8 @@ In this picture t<sub>conv</sub> is the conversion time of the AD7606 for all 8 
 // Using 8 channels, 8 * 2 = 16 bytes
 TOTAL_RAW_BYTES = 16
 
+byte rawCode[TOTAL_RAW_BYTES];
+
 // Set PD05/CONVST to LOW
 PORTD &= 0b11011111;
 delayMicroseconds(10);
