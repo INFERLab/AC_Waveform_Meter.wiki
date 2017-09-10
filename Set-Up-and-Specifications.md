@@ -69,9 +69,10 @@ The values are read from the ADC, their coding is two's complement and need to b
 ADC transfer function to obtain their float value. The function can be found at the AD7606 datasheet
 and it is also detailed below:
 
-scale factor<sub>range = 10V </sub> = \fraq{Full Swing Range}{2<sup>16</sup>} = \fraq{20}{65,536}
+scale factor = \Full Swing Range/ 2<sup>16</sup>
 
-scale factor<sub>range = 5V </sub> = 
+Where Full Swing Range is indicated by the value RANGE pin.
+
 ## Raspberry Pi 3
 
 The following set up has been tested using Raspbian. Once the OS has been installed, the serial port and speed need to be adjusted; unlike the Raspberry Pi 2 (RPi2) the RPi3 has bluetooth capability that it is mapped to the traditional GPIO pins. We can check this by running 
