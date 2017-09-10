@@ -27,9 +27,11 @@ The following image describes the sampling and conversion timing diagram of the 
 
 ![Conversion Timing Diagram](https://github.com/INFERLab/AC_Waveform_Meter/blob/master/images/conversion.png?raw=true)
 
-In this picture t<sub>conv</sub> is the conversion time of the AD7606 for all 8 channels. Each channel is represented as Vx, where 'x' is its correspondent number from 1 to 8.
+In this picture t<sub>conv</sub> is the conversion time of the AD7606 for all 8 channels. Each channel is represented as Vx, where 'x' is its correspondent number from 1 to 8. The communication between the micro controller and the ADC is carried out by the SPI protocol.
 
 ```c
+#include <SPI.h>
+
 /**
  * 16 bit ADC = 2 bytes per channel
  * TOTAL_RAW_BYTES = channels used * bytes per  channel = 2 * channels used
@@ -67,20 +69,19 @@ for (int i = 0; i < TOTAL_RAW_BYTES; i++) {
     rawCode[i] = SPI.transfer(0x00);
 }
 ```
-The values are read from the ADC, their coding is two's complement and need to be multiplied by the
-ADC transfer function to obtain their float value. The function can be found at the AD7606 datasheet
-and it is also detailed below:
+The values are read from the ADC, their coding is two's complement, and need to be multiplied by the
+ADC transfer function to obtain their float values. The function can be found at the AD7606 datasheet
+and it is also described below:
 
 scale factor = Full Swing Range/ 2<sup>16</sup>
 
-If RANGE pin is connected to 5V:
+If RANGE pin is connected to logic high:
 
 scale factor = FSR / 2<sup>16</sup> = 20 / 65,536 = 0.00030517578125 
 
-
 ## Raspberry Pi 3
 
-The following set up has been tested using Raspbian. Once the OS has been installed, the serial port and speed need to be adjusted; unlike the Raspberry Pi 2 (RPi2) the RPi3 has bluetooth capability that it is mapped to the traditional GPIO pins. We can check this by running 
+The following set up has been tested using Raspbian OS. Once the OS has been installed, the serial port and speed need to be adjusted; unlike the Raspberry Pi 2 (RPi2) the RPi3 has bluetooth capability that is mapped to the traditional GPIO pins. We can check this by running:
 
 ```
 $ ls -l /dev/
