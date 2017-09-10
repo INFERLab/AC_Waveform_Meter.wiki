@@ -23,7 +23,7 @@ The following table shows the current pin connections between the ADC and the mi
 | PC06      | GPIO 35       | Reset |
 
 ## Reading from the ADC
-The following image describes the sampling and conversion timing diagram of the AD7808, as well as the C code to achieve this.
+The following image describes the sampling and conversion timing diagram of the AD7606, as well as the C code to achieve this.
 
 ![Conversion Timing Diagram](https://github.com/INFERLab/AC_Waveform_Meter/blob/master/images/conversion.png?raw=true)
 
